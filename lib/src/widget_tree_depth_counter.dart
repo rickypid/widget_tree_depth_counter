@@ -1,7 +1,5 @@
-// Flutter imports:
-import 'package:flutter/material.dart';
-
 // Package imports:
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 // Project imports:
@@ -17,11 +15,7 @@ class WidgetTreeDepthCounter extends StatelessWidget {
   /// Used this to redefine current count value
   final int? count;
 
-  const WidgetTreeDepthCounter({
-    Key? key,
-    required this.builder,
-    this.count,
-  }) : super(key: key);
+  const WidgetTreeDepthCounter({super.key, required this.builder, this.count});
 
   @override
   Widget build(BuildContext context) {

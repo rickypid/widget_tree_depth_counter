@@ -1,21 +1,23 @@
 name: widget_tree_depth_counter_example
 description: Widget to count the amount of nested widget tree, useful in the dynamic construction of the interface when it is important to know the depth of widget.
-version: 1.1.0
+version: 1.2.0
+publish_to: 'none'
 
 environment:
-  sdk: '>=2.19.6 <3.0.0'
+  sdk: ^3.13.0
 
 dependencies:
   flutter:
     sdk: flutter
+  material_ui: ^1.11.1
   provider: ^6.0.1
+  widget_tree_depth_counter:
+    path: ../
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
-  widget_tree_depth_counter:
-    path: ../
-  flutter_lints: ^2.0.1
+  flutter_lints: ^6.0.0
   import_sorter: ^4.6.0
 
 flutter:

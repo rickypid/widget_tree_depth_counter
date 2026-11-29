@@ -1,14 +1,9 @@
-// Flutter imports:
-import 'package:flutter/material.dart';
-
 // Package imports:
-// ignore: depend_on_referenced_packages
+import 'package:material_ui/material_ui.dart';
 import 'package:widget_tree_depth_counter/widget_tree_depth_counter.dart';
 
 // Project imports:
 import 'package:widget_tree_depth_counter_example/helper/colored_container.dart';
-
-// ignore: depend_on_referenced_packages
 
 void main() => runApp(const MyApp());
 
@@ -26,7 +21,7 @@ class MyApp extends StatelessWidget {
 }
 
 class MyHomePage extends StatefulWidget {
-  const MyHomePage({Key? key}) : super(key: key);
+  const MyHomePage({super.key});
 
   @override
   State<MyHomePage> createState() => _MyHomePageState();
@@ -40,15 +35,13 @@ class _MyHomePageState extends State<MyHomePage> {
         title: const Text('Widget tree depth counter'),
         centerTitle: true,
       ),
-      body: const Center(
-        child: ColorExample(),
-      ),
+      body: const Center(child: ColorExample()),
     );
   }
 }
 
 class ColorExample extends StatelessWidget {
-  const ColorExample({Key? key}) : super(key: key);
+  const ColorExample({super.key});
   @override
   Widget build(BuildContext context) {
     return LayoutBuilder(
@@ -58,21 +51,18 @@ class ColorExample extends StatelessWidget {
         child: WidgetTreeDepthCounter(
           builder: (context, counter) => ColoredContainer(
             counter: counter,
-            color: Theme.of(context)
-                .primaryColor
-                .withOpacity(counter * 0.05 + 0.05),
+            color: Theme.of(context).primaryColor
+                .withValues(alpha: counter * 0.05 + 0.05),
             child: WidgetTreeDepthCounter(
               builder: (context, counter) => ColoredContainer(
                 counter: counter,
-                color: Theme.of(context)
-                    .primaryColor
-                    .withOpacity(counter * 0.05 + 0.05),
+                color: Theme.of(context).primaryColor
+                    .withValues(alpha: counter * 0.05 + 0.05),
                 child: WidgetTreeDepthCounter(
                   builder: (context, counter) => ColoredContainer(
                     counter: counter,
-                    color: Theme.of(context)
-                        .primaryColor
-                        .withOpacity(counter * 0.05 + 0.05),
+                    color: Theme.of(context).primaryColor
+                        .withValues(alpha: counter * 0.05 + 0.05),
                     child: Row(
                       children: [
                         Expanded(
@@ -80,9 +70,8 @@ class ColorExample extends StatelessWidget {
                           child: WidgetTreeDepthCounter(
                             builder: (context, counter) => ColoredContainer(
                               counter: counter,
-                              color: Theme.of(context)
-                                  .primaryColor
-                                  .withOpacity(counter * 0.05 + 0.05),
+                              color: Theme.of(context).primaryColor
+                                  .withValues(alpha: counter * 0.05 + 0.05),
                             ),
                           ),
                         ),
@@ -91,67 +80,74 @@ class ColorExample extends StatelessWidget {
                           child: WidgetTreeDepthCounter(
                             builder: (context, counter) => ColoredContainer(
                               counter: counter,
-                              color: Theme.of(context)
-                                  .primaryColor
-                                  .withOpacity(counter * 0.05 + 0.05),
+                              color: Theme.of(context).primaryColor
+                                  .withValues(alpha: counter * 0.05 + 0.05),
                               child: WidgetTreeDepthCounter(
                                 builder: (context, counter) => ColoredContainer(
                                   counter: counter,
-                                  color: Theme.of(context)
-                                      .primaryColor
-                                      .withOpacity(counter * 0.05 + 0.05),
+                                  color: Theme.of(context).primaryColor
+                                      .withValues(alpha: counter * 0.05 + 0.05),
                                   child: Row(
                                     children: [
                                       Expanded(
                                         child: WidgetTreeDepthCounter(
-                                          builder: (context, counter) =>
-                                              ColoredContainer(
+                                          builder: (context, counter) => ColoredContainer(
                                             counter: counter,
                                             color: Theme.of(context)
                                                 .primaryColor
-                                                .withOpacity(
-                                                    counter * 0.05 + 0.05),
+                                                .withValues(
+                                                  alpha: counter * 0.05 + 0.05,
+                                                ),
                                             child: Column(
                                               children: [
                                                 Expanded(
                                                   child: WidgetTreeDepthCounter(
                                                     builder:
-                                                        (context, counter) =>
-                                                            ColoredContainer(
-                                                      counter: counter,
-                                                      color: Theme.of(context)
-                                                          .primaryColor
-                                                          .withOpacity(
-                                                              counter * 0.05 +
-                                                                  0.05),
-                                                    ),
+                                                        (
+                                                          context,
+                                                          counter,
+                                                        ) => ColoredContainer(
+                                                          counter: counter,
+                                                          color:
+                                                              Theme.of(context)
+                                                                  .primaryColor
+                                                                  .withValues(
+                                                                    alpha:
+                                                                        counter *
+                                                                            0.05 +
+                                                                        0.05,
+                                                                  ),
+                                                        ),
                                                   ),
                                                 ),
                                                 Expanded(
                                                   child: WidgetTreeDepthCounter(
-                                                    builder:
-                                                        (context, counter) =>
-                                                            ColoredContainer(
+                                                    builder: (context, counter) => ColoredContainer(
                                                       counter: counter,
                                                       color: Theme.of(context)
                                                           .primaryColor
-                                                          .withOpacity(
-                                                              counter * 0.05 +
-                                                                  0.05),
-                                                      child:
-                                                          WidgetTreeDepthCounter(
-                                                        builder: (context,
-                                                                counter) =>
-                                                            ColoredContainer(
-                                                          counter: counter,
-                                                          color: Theme.of(
-                                                                  context)
-                                                              .primaryColor
-                                                              .withOpacity(
-                                                                  counter *
-                                                                          0.05 +
-                                                                      0.05),
-                                                        ),
+                                                          .withValues(
+                                                            alpha:
+                                                                counter * 0.05 +
+                                                                0.05,
+                                                          ),
+                                                      child: WidgetTreeDepthCounter(
+                                                        builder:
+                                                            (
+                                                              context,
+                                                              counter,
+                                                            ) => ColoredContainer(
+                                                              counter: counter,
+                                                              color:
+                                                                  Theme.of(
+                                                                    context,
+                                                                  ).primaryColor.withValues(
+                                                                    alpha:
+                                                                        counter *
+                                                                            0.05 +
+                                                                        0.05,
+                                                                  ),
+                                                            ),
                                                       ),
                                                     ),
                                                   ),
@@ -163,41 +159,53 @@ class ColorExample extends StatelessWidget {
                                       ),
                                       Expanded(
                                         child: WidgetTreeDepthCounter(
-                                          builder: (context, counter) =>
-                                              ColoredContainer(
+                                          builder: (context, counter) => ColoredContainer(
                                             counter: counter,
                                             color: Theme.of(context)
                                                 .primaryColor
-                                                .withOpacity(
-                                                    counter * 0.05 + 0.05),
+                                                .withValues(
+                                                  alpha: counter * 0.05 + 0.05,
+                                                ),
                                             child: Row(
                                               children: [
                                                 Expanded(
                                                   child: WidgetTreeDepthCounter(
                                                     builder:
-                                                        (context, counter) =>
-                                                            ColoredContainer(
-                                                      counter: counter,
-                                                      color: Theme.of(context)
-                                                          .primaryColor
-                                                          .withOpacity(
-                                                              counter * 0.05 +
-                                                                  0.05),
-                                                    ),
+                                                        (
+                                                          context,
+                                                          counter,
+                                                        ) => ColoredContainer(
+                                                          counter: counter,
+                                                          color:
+                                                              Theme.of(context)
+                                                                  .primaryColor
+                                                                  .withValues(
+                                                                    alpha:
+                                                                        counter *
+                                                                            0.05 +
+                                                                        0.05,
+                                                                  ),
+                                                        ),
                                                   ),
                                                 ),
                                                 Expanded(
                                                   child: WidgetTreeDepthCounter(
                                                     builder:
-                                                        (context, counter) =>
-                                                            ColoredContainer(
-                                                      counter: counter,
-                                                      color: Theme.of(context)
-                                                          .primaryColor
-                                                          .withOpacity(
-                                                              counter * 0.05 +
-                                                                  0.05),
-                                                    ),
+                                                        (
+                                                          context,
+                                                          counter,
+                                                        ) => ColoredContainer(
+                                                          counter: counter,
+                                                          color:
+                                                              Theme.of(context)
+                                                                  .primaryColor
+                                                                  .withValues(
+                                                                    alpha:
+                                                                        counter *
+                                                                            0.05 +
+                                                                        0.05,
+                                                                  ),
+                                                        ),
                                                   ),
                                                 ),
                                               ],
