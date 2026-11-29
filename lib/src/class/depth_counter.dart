@@ -1,5 +1,5 @@
-// Flutter imports:
-import 'package:flutter/material.dart';
+// Package imports:
+import 'package:material_ui/material_ui.dart';
 
 /// Class used to count current depth vale
 class DepthCounter extends ChangeNotifier {
