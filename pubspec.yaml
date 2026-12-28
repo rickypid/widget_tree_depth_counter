@@ -3,6 +3,8 @@ description: Widget to count the amount of nested widget tree, useful in the dyn
 version: 1.2.0
 repository: https://github.com/rickypid/widget_tree_depth_counter
 issue_tracker: https://github.com/rickypid/widget_tree_depth_counter/issues
+funding:
+  - https://ko-fi.com/insideappsrl
 
 environment:
   sdk: ^3.13.0
